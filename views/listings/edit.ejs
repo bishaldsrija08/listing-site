@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit New Listing</title>
+</head>
+<body>
+    <form action="/update-listining/<%= data._id %>" method="POST">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" value="<%= data.title %>" required><br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" required><%= data.description %></textarea><br><br>
+
+        <label for="price">Price (in NPR):</label><br>
+        <input type="number" id="price" name="price" value="<%= data.price %>" required><br><br>
+
+        <label for="location">Location:</label><br>
+        <input type="text" id="location" name="location" value="<%= data.location %>" required><br><br>
+
+        <label for="country">Country:</label><br>
+        <input type="text" id="country" name="country" value="<%= data.country %>" required><br><br>
+
+        <label for="image">Image URL:</label><br>
+        <input type="url" id="image" name="image" value="<%= data.image %>" required><br><br>
+
+        <input type="submit" value="Edit Listing">
+    </form>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listings</title>
+  </head>
+  <body>
+    <h1>All listings!</h1>
+    <form action="/new-listing" method="get">
+      <button>Add new listing</button>
+    </form>
+    <div
+      style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center"
+    >
+      <% for(let listing of data){ %>
+      <div
+        style="
+          border: 1px solid #ccc;
+          padding: 10px;
+          width: 300px;
+          text-align: center;
+        "
+      >
+        <img
+          src="<%= listing.image %>"
+          alt="<%= listing.title %>"
+          width="300"
+          height="300"
+        />
+        <h2><a href="/listing/<%= listing._id %>"><%= listing.title %></a></h2>
+        <p><%= listing.description %></p>
+        <p>Price: &#8377;.<%= listing.price.toLocaleString("en-NP") %></p>
+        <p>Location: <%= listing.location %></p>
+        <p>Country: <%= listing.country %></p>
+      </div>
+      <% } %>
+    </div>
+  </body>
+</html>

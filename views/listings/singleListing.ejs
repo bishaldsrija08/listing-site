@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single listing page</title>
+</head>
+<body>
+    <div style="max-width: 600px; margin: auto; text-align: center;">
+    <img src="<%= data.image %>" alt="<%= data.title %>" width="300"/>
+    <h1><%= data.title %></h1>
+    <p><%= data.description %></p>
+    <p>Price: &#8377;.<%= data.price.toLocaleString("en-NP") %></p>
+    <p>Location: <%= data.location %></p>
+    <p>Country: <%= data.country %></p>
+    </div>
+    <form action="/edit-listing/<%= data._id %>" method="get">
+        <button>Edit Listing</button>
+    </form>
+    <form action="/delete-listing/<%= data._id %>" method="get">
+        <button>Delete</button>
+    </form>
+</body>
+</html>
